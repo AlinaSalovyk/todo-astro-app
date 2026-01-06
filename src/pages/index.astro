@@ -1,0 +1,20 @@
+---
+import Layout from '@/shared/ui/Layout.astro';
+import { TodoWidget } from '@/features/todo/ui/TodoWidget';
+import { TodoService } from '@/features/todo/api/todo.service';
+import type { Todo } from '@/features/todo/domain/todo.types';
+let initialTodos: Todo[] = [];
+
+try {
+	initialTodos = await TodoService.getAll();
+	initialTodos.sort((a, b) => b.id - a.id);
+} catch (error) {
+	console.error("Failed to fetch todos on server:", error);
+}
+---
+
+<Layout title="Astro Todo App">
+	<main>
+		<TodoWidget client:load initialTodos={initialTodos} />
+	</main>
+</Layout>
